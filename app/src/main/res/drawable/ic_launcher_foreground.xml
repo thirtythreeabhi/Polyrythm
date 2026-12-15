@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer ring (Cobalt) -->
+    <path
+        android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z"
+        android:strokeWidth="1.5"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#5C8DFF" />
+
+    <!-- Inscribed 4-beat square (Cobalt) -->
+    <path
+        android:pathData="M54,26 L82,54 L54,82 L26,54 Z"
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round"
+        android:strokeColor="#5C8DFF" />
+
+    <!-- Middle ring (Terracotta) -->
+    <path
+        android:pathData="M54,35 A19,19 0 1,0 54,73 A19,19 0 1,0 54,35 Z"
+        android:strokeWidth="1.5"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#F07167" />
+
+    <!-- Inscribed 3-beat triangle (Terracotta) -->
+    <path
+        android:pathData="M54,35 L70.45,63.5 L37.55,63.5 Z"
+        android:strokeWidth="2.4"
+        android:strokeLineJoin="round"
+        android:strokeColor="#F07167" />
+
+    <!-- Square vertex nodes -->
+    <path
+        android:fillColor="#5C8DFF"
+        android:pathData="M54,23.2 A2.8,2.8 0 1,0 54,28.8 A2.8,2.8 0 1,0 54,23.2 Z" />
+    <path
+        android:fillColor="#5C8DFF"
+        android:pathData="M82,51.2 A2.8,2.8 0 1,0 82,56.8 A2.8,2.8 0 1,0 82,51.2 Z" />
+    <path
+        android:fillColor="#5C8DFF"
+        android:pathData="M54,79.2 A2.8,2.8 0 1,0 54,84.8 A2.8,2.8 0 1,0 54,79.2 Z" />
+    <path
+        android:fillColor="#5C8DFF"
+        android:pathData="M26,51.2 A2.8,2.8 0 1,0 26,56.8 A2.8,2.8 0 1,0 26,51.2 Z" />
+
+    <!-- Triangle vertex nodes -->
+    <path
+        android:fillColor="#F07167"
+        android:pathData="M54,32.2 A2.8,2.8 0 1,0 54,37.8 A2.8,2.8 0 1,0 54,32.2 Z" />
+    <path
+        android:fillColor="#F07167"
+        android:pathData="M70.45,60.7 A2.8,2.8 0 1,0 70.45,66.3 A2.8,2.8 0 1,0 70.45,60.7 Z" />
+    <path
+        android:fillColor="#F07167"
+        android:pathData="M37.55,60.7 A2.8,2.8 0 1,0 37.55,66.3 A2.8,2.8 0 1,0 37.55,60.7 Z" />
+
+    <!-- Center pulse (Ochre) -->
+    <path
+        android:fillColor="#F2C14E"
+        android:pathData="M54,49.5 A4.5,4.5 0 1,0 54,58.5 A4.5,4.5 0 1,0 54,49.5 Z" />
+</vector>
