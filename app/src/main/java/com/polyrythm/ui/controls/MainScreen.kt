@@ -150,7 +150,6 @@ fun MainScreen(vm: SequencerViewModel, incomingImportText: String? = null) {
                     bpm = activeScene.bpm ?: state.bpm,
                     scale = state.scale,
                     tuning = state.tuning,
-                    theme = settings.theme,
                     colorMode = settings.colorMode,
                     isZen = settings.isZenMode,
                     isDimmed = isDimmed,
@@ -165,12 +164,6 @@ fun MainScreen(vm: SequencerViewModel, incomingImportText: String? = null) {
                             ColorMode.LIGHT -> ColorMode.SYSTEM
                         }
                         vm.updateSettings { it.copy(colorMode = next) }
-                    },
-                    onToggleTheme = {
-                        val next = if (settings.theme == VisualTheme.DRAFTING_TABLE) {
-                            VisualTheme.RISOGRAPH
-                        } else VisualTheme.DRAFTING_TABLE
-                        vm.updateSettings { it.copy(theme = next) }
                     },
                     onToggleZen = {
                         vm.updateSettings { it.copy(isZenMode = !it.isZenMode) }
@@ -576,13 +569,11 @@ private fun TopHudBar(
     bpm: Float,
     scale: ScaleType,
     tuning: TuningSystem,
-    theme: VisualTheme,
     colorMode: ColorMode,
     isZen: Boolean,
     isDimmed: Boolean,
     onBpmDelta: (Float) -> Unit,
     onCycleColorMode: () -> Unit,
-    onToggleTheme: () -> Unit,
     onToggleZen: () -> Unit,
     onShowHelp: () -> Unit,
     onOpenMenu: () -> Unit,
@@ -630,12 +621,6 @@ private fun TopHudBar(
                         ColorMode.SYSTEM -> Icons.Default.BrightnessAuto
                     },
                     contentDescription = "Color Mode"
-                )
-            }
-            IconButton(onClick = onToggleTheme) {
-                Icon(
-                    imageVector = if (theme == VisualTheme.RISOGRAPH) Icons.Default.Grain else Icons.Default.GridOn,
-                    contentDescription = "Theme"
                 )
             }
             IconButton(onClick = onToggleZen) {
