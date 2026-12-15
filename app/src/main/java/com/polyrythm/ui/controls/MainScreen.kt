@@ -61,6 +61,7 @@ fun MainScreen(vm: SequencerViewModel, incomingImportText: String? = null) {
 
     var showInspectorSheet by remember { mutableStateOf(false) }
     var showExportImportDialog by remember { mutableStateOf(incomingImportText != null) }
+    var showDocsDialog by remember { mutableStateOf(false) }
     var showMutateMenu by remember { mutableStateOf(false) }
     var longPressRing by remember { mutableStateOf<Int?>(null) }
     var isScrubbingUndo by remember { mutableStateOf(false) }
@@ -174,7 +175,7 @@ fun MainScreen(vm: SequencerViewModel, incomingImportText: String? = null) {
                     onToggleZen = {
                         vm.updateSettings { it.copy(isZenMode = !it.isZenMode) }
                     },
-                    onShowHelp = { tutorialStep = 0 },
+                    onShowHelp = { showDocsDialog = true },
                     onOpenMenu = { showExportImportDialog = true },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -560,6 +561,14 @@ fun MainScreen(vm: SequencerViewModel, incomingImportText: String? = null) {
             onUpdateSettings = { vm.updateSettings(it) }
         )
     }
+
+    // In-App Docs / Guide Dialog
+    if (showDocsDialog) {
+        InAppDocsDialog(
+            onDismiss = { showDocsDialog = false },
+            onReplayTutorial = { tutorialStep = 0 }
+        )
+    }
 }
 
 @Composable
@@ -636,7 +645,7 @@ private fun TopHudBar(
                 )
             }
             IconButton(onClick = onShowHelp) {
-                Icon(imageVector = Icons.Default.HelpOutline, contentDescription = "Gesture Guide")
+                Icon(imageVector = Icons.Default.HelpOutline, contentDescription = "In-App Guide")
             }
             IconButton(onClick = onOpenMenu) {
                 Icon(imageVector = Icons.Default.Tune, contentDescription = "Export & Settings")

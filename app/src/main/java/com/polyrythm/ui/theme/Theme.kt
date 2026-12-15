@@ -1,6 +1,7 @@
 package com.polyrythm.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
@@ -129,7 +130,10 @@ fun PolyrythmTheme(
     }
     val palette = if (isDark) DarkPolyPalette else LightPolyPalette
 
-    CompositionLocalProvider(LocalPolyPalette provides palette) {
+    CompositionLocalProvider(
+        LocalPolyPalette provides palette,
+        LocalContentColor provides palette.ink
+    ) {
         MaterialTheme(
             colorScheme = buildColorScheme(palette),
             typography = PolyTypography,
