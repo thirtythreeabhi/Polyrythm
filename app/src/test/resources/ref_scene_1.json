@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "ringCount": 4,
+  "isPlaying": false,
+  "bpm": 112.0,
+  "activeSceneIndex": 0,
+  "selectedRingId": 0,
+  "scale": "DORIAN",
+  "rootNoteMidi": 60,
+  "tuning": "EDO_12",
+  "scenes": [
+    {
+      "id": "A",
+      "name": "REF-1",
+      "fillStyle": "NONE",
+      "seed": 12648430,
+      "fxX": 0.5,
+      "fxY": 0.2,
+      "rings": [
+        {
+          "id": 0,
+          "steps": 16,
+          "pulses": 4,
+          "rotation": 0,
+          "voiceType": "KICK"
+        },
+        {
+          "id": 1,
+          "steps": 16,
+          "pulses": 7,
+          "rotation": 2,
+          "accentPulses": 3,
+          "accentRotation": 0,
+          "probability": 0.85,
+          "swing": 0.2,
+          "voiceType": "NOISE_HAT"
+        },
+        {
+          "id": 2,
+          "steps": 12,
+          "pulses": 5,
+          "rotation": 0,
+          "clockMultiplier": "DOTTED",
+          "melodicMode": "CONTOUR",
+          "voiceType": "PLUCK_STRING"
+        },
+        {
+          "id": 3,
+          "steps": 8,
+          "pulses": 3,
+          "rotation": 1,
+          "clockMultiplier": "HALF",
+          "duckSourceRingId": 0,
+          "duckAmount": 0.4,
+          "voiceType": "FM_BELL"
+        }
+      ]
+    }
+  ]
+}

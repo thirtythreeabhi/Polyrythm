@@ -85,8 +85,9 @@ enum class ClockMultiplier(val factor: Float, val label: String) {
 }
 
 enum class VoiceType {
-    KICK, RIM, FM_PERC, NOISE_HAT,
-    PLUCK_STRING, ELECTRIC_KEYS, MARIMBA, FM_BELL, AMBIENT_PAD
+    KICK, RIM, FM_PERC, NOISE_HAT, CLAP, TOM, SHAKER, WOODBLOCK,
+    PLUCK_STRING, ELECTRIC_KEYS, MARIMBA, FM_BELL, AMBIENT_PAD,
+    SUB_BASS, KALIMBA, GLASS_HARP, SYNTH_BRASS
 }
 
 enum class MelodicMode {
@@ -119,6 +120,10 @@ enum class HapticIntensity { OFF, LOW, FULL }
 
 enum class VisualTheme {
     DRAFTING_TABLE, RISOGRAPH
+}
+
+enum class ColorMode {
+    SYSTEM, LIGHT, DARK
 }
 
 enum class ScaleType {
@@ -176,7 +181,7 @@ data class SceneState(
 
 data class SequencerState(
     val schemaVersion: Int = 1,          // bump on any persisted-shape change
-    val ringCount: Int = 4,              // 3..6 visible rings (global across scenes)
+    val ringCount: Int = 4,              // 1..6 visible rings (global across scenes)
     val isPlaying: Boolean = false,
     val bpm: Float = 112f,
     val activeSceneIndex: Int = 0,
@@ -201,6 +206,7 @@ data class SequencerState(
 data class AppSettings(
     val schemaVersion: Int = 1,
     val theme: VisualTheme = VisualTheme.DRAFTING_TABLE,
+    val colorMode: ColorMode = ColorMode.SYSTEM,
     val isZenMode: Boolean = false,
     val hapticMirroring: Boolean = false,
     val hapticIntensity: HapticIntensity = HapticIntensity.FULL,

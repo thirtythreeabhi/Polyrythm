@@ -11,12 +11,20 @@ Max polyphony of **24 simultaneous voices** with oldest-voice stealing (using a 
   * `RIM`: Dual-bandpass resonant wood-click + short triangle body.
   * `FM_PERC`: 2-operator FM percussion with exponential modulator index decay.
   * `NOISE_HAT`: White/metallic-XOR noise through a resonant high-pass SVF (decay modulated by accent sub-ring for closed/open hat feel).
+  * `CLAP`: Multi-burst staggered noise transient (`3x` micro-bursts) + resonant bandpass tail.
+  * `TOM`: Tuned membrane drum (`180Hz -> 82Hz` pitch drop) with warm 2nd harmonic.
+  * `SHAKER`: Grain-modulated filtered noise burst with crisp high-pass envelope.
+  * `WOODBLOCK`: Dual-mode resonant woody partials (`1 : 1.58`) with fast mallet click.
 * **Melodic:**
   * `PLUCK_STRING`: Karplus-Strong plucked string (filtered noise burst into fractional-delay ring buffer with one-pole lowpass damping).
   * `ELECTRIC_KEYS`: 2-op FM tine + warm fundamental sine with velocity-sensitive brightness.
   * `MARIMBA`: Fundamental + 4th harmonic tuned sine partials with fast mallet transient.
   * `FM_BELL`: Inharmonic FM ratio (`1 : 1.414` or `1 : 2.756`) with long shimmer decay.
   * `AMBIENT_PAD`: Detuned dual-oscillator (triangle/sine) with slow attack (`120ms`) and gentle low-pass.
+  * `SUB_BASS`: Warm sine + soft-saturated 2nd/3rd harmonics with punchy low-pass envelope.
+  * `KALIMBA`: Plucked thumb-piano tine with octave harmonic transient and warm decay.
+  * `GLASS_HARP`: Bowed sine + shimmering 3rd/5th partials with smooth `60ms` attack.
+  * `SYNTH_BRASS`: Bandlimited 4-harmonic stack with velocity-swept resonant envelope.
 
 ### Per-Ring Timbre Macro
 Each ring has one `timbre` macro (`0.0..1.0`, default `0.5` = the voice's reference sound), mapped per voice so scene morphs change *sound*, not just pattern:
